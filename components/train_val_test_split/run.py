@@ -4,11 +4,15 @@ This script splits the provided dataframe in test and remainder
 """
 import argparse
 import logging
+import sys
+from pathlib import Path
 import pandas as pd
-import wandb
 import tempfile
 from sklearn.model_selection import train_test_split
-from wandb_utils.log_artifact import log_artifact
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from pipeline_utils.local_tracking import init_run
+from pipeline_utils.log_artifact import log_artifact
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)-15s %(message)s")
 logger = logging.getLogger()
@@ -16,7 +20,7 @@ logger = logging.getLogger()
 
 def go(args):
 
-    run = wandb.init(job_type="train_val_test_split")
+    run = init_run(job_type="train_val_test_split")
     run.config.update(args)
 
     # Download input artifact. This will also note that this script is using this
@@ -48,6 +52,7 @@ def go(args):
                 fp.name,
                 run,
             )
+    run.finish()
 
 
 if __name__ == "__main__":

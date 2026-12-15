@@ -2,11 +2,11 @@ from setuptools import setup
 
 
 setup(
-    name="wandb-utils",
+    name="pipeline-utils",
     version="0.1",
-    description="Utilities for interacting with Weights and Biases and mlflow",
+    description="Local artifact utilities for the MLflow pipeline",
     zip_safe=False,  # avoid eggs, which make the handling of package data cumbersome
-    packages=["wandb_utils"],
+    packages=["pipeline_utils"],
     python_requires='>=3.13',
     classifiers=[
         "Programming Language :: Python :: 3",
@@ -14,7 +14,6 @@ setup(
         "Development Status :: 4 - Beta",
     ],
     install_requires=[
-        "mlflow",
-        "wandb"
+        "mlflow"
     ]
 )

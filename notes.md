@@ -1,13 +1,10 @@
-# EDA checklist
+# Local project checklist
 
-Use this checklist while working in `EDA.ipynb`. It records the required observations without implementing the analysis for you.
+- Run `mlflow run .` from the repository root.
+- Confirm generated artifacts and run metrics appear in `.d501_artifacts/`.
+- Inspect the executed `EDA.ipynb` and retain the observations about missing values, price bounds, and date conversion.
+- Confirm the first cleaned dataset has the `reference` alias and the trained model has the `prod` alias in `.d501_artifacts/index.json`.
+- Run `mlflow run . -P steps=test_regression_model` after the model is trained.
+- Before release `1.0.1`, add the geographic-boundary filter and rerun the pipeline with `sample2.csv`.
 
-- Fetch the `sample.csv:latest` artifact from the `nyc_airbnb` W&B project and load it into a dataframe.
-- Add Markdown cells that explain each exploration and cleaning decision.
-- Inspect missing values. Record that they are not imputed during this EDA because the inference pipeline must handle them later.
-- Treat the accepted nightly price range as inclusive: `$10 <= price <= $350`.
-- Convert `last_review` from text to a datetime value.
-- Re-run the profile or equivalent dataframe inspection after your changes.
-- Finish the W&B run.
-- Restart the notebook kernel, run all cells from top to bottom, and resolve any errors.
-- Save the completed notebook as `EDA.ipynb` in the repository root.
+This local workflow does not create a public W&B project. See the tracking note in `README.md`.

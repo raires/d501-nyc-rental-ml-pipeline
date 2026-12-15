@@ -7,4 +7,3 @@ dependencies:
   - python=3.13
   - pip:
       - mlflow==3.3.2
-      - wandb==0.21.3

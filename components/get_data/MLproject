@@ -14,8 +14,7 @@ entry_points:
         type: string
 
       artifact_type:
-        description: Type of the output artifact. This will be used to categorize the artifact in the W&B
-                     interface
+        description: Type of the output artifact. This will be used to categorize the artifact in the local store
         type: string
 
       artifact_description:

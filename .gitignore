@@ -108,6 +108,7 @@ venv.bak/
 
 *.DS_Store
 artifacts/
+.d501_artifacts/
 wandb/
 mlruns/
 outputs/

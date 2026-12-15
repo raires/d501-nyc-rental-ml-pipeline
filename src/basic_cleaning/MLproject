@@ -5,23 +5,23 @@ entry_points:
   main:
     parameters:
       input_artifact:
-        description: ## ADD DESCRIPTION
+        description: Name and version of the input local artifact
         type: string
       output_artifact:
-        description: ## ADD DESCRIPTION
+        description: Name for the cleaned output artifact
         type: string
       output_type:
-        description: ## ADD DESCRIPTION
+        description: Artifact type used to categorize the cleaned output
         type: string
       output_description:
-        description: ## ADD DESCRIPTION
+        description: Description for the cleaned output artifact
         type: string
       min_price:
-        description: ## ADD DESCRIPTION
+        description: Minimum accepted nightly price in dollars
         type: float
       max_price:
-        description: ## ADD DESCRIPTION
+        description: Maximum accepted nightly price in dollars
         type: float
 
     command: >-
-        python run.py --input_artifact {input_artifact} --output_artifact {output_artifact} --output_type {output_type} --output_description {output_description} --min_price {min_price} --max_price {max_price}
+        python run.py --input_artifact {input_artifact} --output_artifact {output_artifact} --output_type {output_type} --output_description "{output_description}" --min_price {min_price} --max_price {max_price}

@@ -13,4 +13,3 @@ dependencies:
   - ipywidgets=8.1.7
   - pip:
       - mlflow==3.3.2
-      - wandb==0.21.3
