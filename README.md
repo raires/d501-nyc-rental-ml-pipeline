@@ -7,11 +7,10 @@ This repository builds a reproducible MLflow pipeline to estimate NYC short-term
 - GitHub repository: https://github.com/raires/d501-nyc-rental-ml-pipeline
 - Source starter: https://github.com/udacity/build-ml-pipeline-for-short-term-rental-prices
 
-The Udacity project instructions also request annotated Git tags and GitHub releases for
-`1.0.0` (baseline pipeline) and `1.0.1` (after adding the NYC geographic-boundary
-cleaning step), plus a public W&B project link. Those release tags and the W&B project
-are not present in this repository yet. The `sample2.csv` boundary case is still
-expected to fail validation until the geographic cleaning step is implemented.
+The Udacity project instructions request annotated Git tags and GitHub releases for
+`1.0.0` (baseline pipeline) and `1.0.1` (with NYC geographic-boundary cleaning), plus a
+public W&B project link. The `1.0.1` pipeline removes listings outside longitude
+`[-74.25, -73.50]` and latitude `[40.5, 41.2]` before validation and training.
 
 ### Tracking note
 

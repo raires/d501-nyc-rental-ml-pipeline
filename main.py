@@ -73,7 +73,7 @@ def go(config: DictConfig):
                         "output_artifact": "clean_sample.csv",
                         "output_type": "clean_sample",
                         "output_description": (
-                            "Price outliers filtered and last_review converted; "
+                            "Price and NYC geography filtered; last_review converted; "
                             "missing values retained"
                         ),
                         "min_price": config["etl"]["min_price"],
