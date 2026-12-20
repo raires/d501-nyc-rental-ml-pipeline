@@ -60,6 +60,7 @@ class LocalArtifact:
         self.type = type
         self.description = description
         self.metadata = metadata or {}
+        self.aliases: list[str] = []
         self._files: list[tuple[Path, str]] = []
 
     def add_file(self, local_path: str, name: str | None = None) -> None:
@@ -195,6 +196,8 @@ def log_artifact(artifact: LocalArtifact, run: LocalRun | None = None) -> str:
 
     entry["latest"] = version
     entry["versions"].append(version)
+    for alias in artifact.aliases:
+        entry["aliases"][alias] = version
     _save_index(root, index)
     return str(version_dir)
 

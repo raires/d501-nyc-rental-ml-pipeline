@@ -9,4 +9,6 @@ dependencies:
   - scikit-learn=1.7.2
   - pip:
       - mlflow==3.3.2
+      - comet-ml
+      - trackio
       - -e ..

@@ -22,7 +22,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import OrdinalEncoder, OneHotEncoder, FunctionTransformer
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "components"))
-from pipeline_utils.local_tracking import Artifact, init_run
+from pipeline_utils.tracking import Artifact, init_run
 
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error
@@ -47,7 +47,7 @@ def go(args):
     run = init_run(job_type="train_random_forest")
     run.config.update(args)
 
-    # Record the Random Forest configuration with the local run.
+    # Record the Random Forest configuration with the tracking run.
     with open(args.rf_config) as fp:
         rf_config = json.load(fp)
     run.config.update(rf_config)
@@ -105,7 +105,7 @@ def go(args):
     ######################################
 
     ######################################
-    # Store the exported model as a versioned local artifact.
+    # Store the exported model as a versioned tracking artifact.
     model_artifact = Artifact(
         args.output_artifact,
         type="model_export",

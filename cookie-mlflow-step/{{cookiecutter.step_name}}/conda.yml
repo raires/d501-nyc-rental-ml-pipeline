@@ -7,3 +7,5 @@ dependencies:
   - python=3.13
   - pip:
       - mlflow==3.3.2
+      - comet-ml
+      - trackio

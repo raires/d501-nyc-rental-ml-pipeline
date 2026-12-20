@@ -9,7 +9,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "components"))
-from pipeline_utils.local_tracking import Artifact, init_run
+from pipeline_utils.tracking import Artifact, init_run
 
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)-15s %(message)s")
@@ -21,7 +21,7 @@ def go(args):
     run.config.update(args)
 
     # Download input artifact. This will also log that this script is using this
-    # particular local version of the artifact.
+    # particular version of the artifact in the selected tracking backend.
     logger.info("Downloading input data artifact %s", args.input_artifact)
     artifact_local_path = run.use_artifact(args.input_artifact).file()
     df = pd.read_csv(artifact_local_path)
@@ -64,7 +64,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--input_artifact",
         type=str,
-        help="Name and version of the input local artifact",
+        help="Name and version of the input artifact",
         required=True,
     )
     parser.add_argument(

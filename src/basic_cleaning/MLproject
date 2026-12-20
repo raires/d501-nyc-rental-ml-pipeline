@@ -5,7 +5,7 @@ entry_points:
   main:
     parameters:
       input_artifact:
-        description: Name and version of the input local artifact
+        description: Name and version of the input artifact
         type: string
       output_artifact:
         description: Name for the cleaned output artifact
