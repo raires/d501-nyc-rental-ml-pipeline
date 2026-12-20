@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A reproducible machine learning pipeline for NYC short-term rental price estimation.">
+  <title>NYC Rental Price ML Pipeline</title>
+  <style>
+    :root { color-scheme: light; --ink: #182430; --muted: #526475; --paper: #f4f7fa; --card: #ffffff; --blue: #1769aa; --line: #d9e2ea; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.6; }
+    a { color: var(--blue); }
+    .wrap { width: min(1080px, calc(100% - 36px)); margin: 0 auto; }
+    header { padding: 68px 0 52px; background: #e8f1f8; border-bottom: 1px solid var(--line); }
+    .eyebrow { color: var(--blue); font-size: .8rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { max-width: 780px; margin: 12px 0 16px; font-size: clamp(2.2rem, 6vw, 4.1rem); line-height: 1.08; letter-spacing: -.045em; }
+    .lead { max-width: 760px; margin: 0; color: var(--muted); font-size: 1.15rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 17px; border: 1px solid var(--blue); border-radius: 8px; background: var(--blue); color: white; font-weight: 700; text-decoration: none; }
+    .button.secondary { background: transparent; color: var(--blue); }
+    main { padding: 40px 0 64px; }
+    section { margin: 0 0 38px; }
+    h2 { margin: 0 0 14px; font-size: 1.65rem; letter-spacing: -.025em; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .card { padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+    .card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    .card p { margin: 0; color: var(--muted); }
+    .steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; padding-left: 22px; }
+    .note { padding: 18px 20px; border-left: 4px solid var(--blue); border-radius: 6px; background: white; color: var(--muted); }
+    code { padding: 2px 5px; border-radius: 4px; background: #edf2f6; color: #25384a; }
+    pre { overflow-x: auto; padding: 16px; border-radius: 9px; background: #17232e; color: #e7f0f7; }
+    footer { padding: 20px 0 32px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+    @media (max-width: 760px) { .grid, .steps { grid-template-columns: 1fr; } header { padding-top: 48px; } }
+  </style>
+</head>
+<body>
+  <header><div class="wrap">
+    <div class="eyebrow">Machine learning pipeline</div>
+    <h1>Estimating NYC short-term rental prices</h1>
+    <p class="lead">A reproducible workflow that cleans listing data, validates it, creates train/validation/test splits, and trains a Random Forest regression pipeline.</p>
+    <div class="actions"><a class="button" href="https://github.com/raires/d501-nyc-rental-ml-pipeline">View source on GitHub</a><a class="button secondary" href="https://github.com/raires/d501-nyc-rental-ml-pipeline/blob/main/README.md">Read the README</a></div>
+  </div></header>
+  <main class="wrap">
+    <section aria-labelledby="pipeline-title"><h2 id="pipeline-title">Pipeline stages</h2><div class="grid">
+      <article class="card"><h3>1. Clean</h3><p>Filter the sample to prices from $10 to $350. The 1.0.1 release removes listings outside the configured NYC geographic bounds.</p></article>
+      <article class="card"><h3>2. Validate</h3><p>Check the data for schema, price range, geography, and neighborhood distribution issues before model training.</p></article>
+      <article class="card"><h3>3. Train and evaluate</h3><p>Split the data, fit a preprocessing and Random Forest pipeline, then evaluate the trained model.</p></article>
+    </div></section>
+    <section aria-labelledby="repro-title"><h2 id="repro-title">Run it locally</h2><ol class="steps">
+      <li>Create the environment from <code>environment.yml</code> and activate <code>nyc_airbnb_dev</code>.</li>
+      <li>Run the baseline pipeline with <code>mlflow run .</code>.</li>
+      <li>Evaluate the production-model candidate with <code>mlflow run . -P steps=test_regression_model</code>.</li>
+      <li>Review run summaries and artifacts in the local <code>.d501_artifacts/</code> store.</li>
+    </ol><pre><code>conda env create -f environment.yml
+conda activate nyc_airbnb_dev
+mlflow run .</code></pre></section>
+    <section aria-labelledby="tracking-title"><h2 id="tracking-title">Tracking and artifacts</h2>
+      <p>This version uses a local artifact store for run summaries, versioned data, model outputs, and aliases. Generated run records live under <code>.d501_artifacts/</code> and can be regenerated by running the pipeline.</p>
+      <p class="note">This is a public project overview and reproduction guide. It is not a hosted experiment-tracking record.</p>
+    </section>
+    <section aria-labelledby="repo-title"><h2 id="repo-title">Repository</h2><p>Source code, pipeline configuration, sample data, and setup instructions are available in the <a href="https://github.com/raires/d501-nyc-rental-ml-pipeline">public GitHub repository</a>.</p></section>
+  </main>
+  <footer><div class="wrap">NYC short-term rental ML pipeline - Project documentation</div></footer>
+</body>
+</html>
