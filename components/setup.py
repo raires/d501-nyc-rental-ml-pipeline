@@ -4,7 +4,7 @@ from setuptools import setup
 setup(
     name="pipeline-utils",
     version="0.1",
-    description="Local artifact utilities for the MLflow pipeline",
+    description="Tracking utilities for the MLflow pipeline",
     zip_safe=False,  # avoid eggs, which make the handling of package data cumbersome
     packages=["pipeline_utils"],
     python_requires='>=3.13',

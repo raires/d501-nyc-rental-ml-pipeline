@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "components"))
-from pipeline_utils.local_tracking import resolve_artifact
+from pipeline_utils.tracking import resolve_artifact
 
 
 def pytest_addoption(parser):

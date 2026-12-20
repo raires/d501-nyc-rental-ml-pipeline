@@ -109,6 +109,9 @@ venv.bak/
 *.DS_Store
 artifacts/
 .d501_artifacts/
+.trackio_data/
+**/.trackio/
+src/basic_cleaning/clean_sample.csv
 wandb/
 mlruns/
 outputs/

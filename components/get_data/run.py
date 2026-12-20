@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from pipeline_utils.local_tracking import init_run
+from pipeline_utils.tracking import init_run
 from pipeline_utils.log_artifact import log_artifact
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)-15s %(message)s")
@@ -22,7 +22,7 @@ def go(args):
     run.config.update(args)
 
     logger.info(f"Returning sample {args.sample}")
-    logger.info("Registering %s in the local artifact store", args.artifact_name)
+    logger.info("Registering %s in the tracking backend", args.artifact_name)
     log_artifact(
         args.artifact_name,
         args.artifact_type,

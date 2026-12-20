@@ -8,7 +8,11 @@ import mlflow
 from omegaconf import DictConfig
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "components"))
-from pipeline_utils.local_tracking import has_artifact_alias, set_artifact_alias
+from pipeline_utils.tracking import (
+    has_artifact_alias,
+    set_artifact_alias,
+    sync_trackio_static,
+)
 
 _steps = [
     "download",
@@ -43,6 +47,16 @@ def go(config: DictConfig):
     os.environ["D501_ARTIFACTS_DIR"] = os.path.join(
         project_root, ".d501_artifacts"
     )
+    if (
+        os.environ.get("D501_TRACKING_BACKEND", "local").strip().lower()
+        == "trackio"
+        and os.environ.get("TRACKIO_SPACE_SDK", "gradio").strip().lower()
+        == "static"
+    ):
+        sync_space_id = os.environ.pop("TRACKIO_SPACE_ID", None)
+        if sync_space_id:
+            os.environ.setdefault("TRACKIO_SYNC_SPACE_ID", sync_space_id)
+        os.environ["TRACKIO_DIR"] = os.path.join(project_root, ".trackio_data")
     original_working_directory = os.getcwd()
 
     # Move to a temporary directory
@@ -159,6 +173,8 @@ def go(config: DictConfig):
 
         finally:
             os.chdir(original_working_directory)
+
+        sync_trackio_static()
 
 
 if __name__ == "__main__":

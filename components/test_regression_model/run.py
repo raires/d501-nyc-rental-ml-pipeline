@@ -11,7 +11,7 @@ import pandas as pd
 from sklearn.metrics import mean_absolute_error
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from pipeline_utils.local_tracking import init_run
+from pipeline_utils.tracking import init_run
 
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)-15s %(message)s")

@@ -1,9 +1,9 @@
-from .local_tracking import Artifact
+from .tracking import Artifact
 
 
 def log_artifact(artifact_name, artifact_type, artifact_description, filename, run):
     """
-    Store the provided filename as a versioned local artifact for later pipeline steps.
+    Register the provided filename as a versioned artifact for later pipeline steps.
 
     :param artifact_name: name for the artifact
     :param artifact_type: type for the artifact (just a string like "raw_data", "clean_data" and so on)
